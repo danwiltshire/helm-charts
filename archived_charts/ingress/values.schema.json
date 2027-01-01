@@ -1,0 +1,76 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "ingress": {
+      "description": "yaml-language-server: $schema=values.schema.json\nALB ingress configuration.",
+      "properties": {
+        "domainName": {
+          "default": "",
+          "description": "Hostname for the ingress; empty permits hostless routing.",
+          "title": "domainName",
+          "type": "string"
+        },
+        "internetFacing": {
+          "default": false,
+          "description": "Use the internet-facing ALB ingress class instead of the internal class.",
+          "title": "internetFacing",
+          "type": "boolean"
+        },
+        "paths": {
+          "description": "Routes to Services named with the Helm fullname convention.",
+          "items": {
+            "properties": {
+              "path": {
+                "description": "URL path to match.",
+                "pattern": "^/",
+                "type": "string"
+              },
+              "pathType": {
+                "description": "Kubernetes path matching mode.",
+                "enum": [
+                  "Prefix",
+                  "Exact",
+                  "ImplementationSpecific"
+                ],
+                "type": "string"
+              },
+              "serviceName": {
+                "description": "Workload key; the chart name uses the fullname as-is, other keys are appended.",
+                "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                "type": "string"
+              },
+              "servicePort": {
+                "description": "Port exposed by the Service.",
+                "maximum": 65535,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "path",
+              "serviceName",
+              "servicePort"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "title": "paths",
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths"
+      ],
+      "title": "ingress",
+      "type": "object"
+    }
+  },
+  "required": [],
+  "type": "object"
+}

@@ -7,10 +7,10 @@ dependencies:
   # TODO: Can common be a dependency of the bottom 2 instead?
   - name: common
     version: 0.1.0
-    repository: file://../../library_charts/common
+    repository: file://../../charts/common
   - name: http-workload
     version: 0.1.0
-    repository: file://../../library_charts/http-workload
+    repository: file://../../charts/http-workload
   - name: ingress
     version: 0.1.0
-    repository: file://../../library_charts/ingress
+    repository: file://../../charts/ingress

@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=values.schema.json
 # @schema
 # type: array
 # description: AWS Secrets Manager secrets to synchronize; labels are Kubernetes Secret names.

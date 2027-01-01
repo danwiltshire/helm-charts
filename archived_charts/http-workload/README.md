@@ -12,10 +12,10 @@ Add the library to the consuming application's `Chart.yaml`:
 dependencies:
   - name: common
     version: 0.1.0
-    repository: file://../../library_charts/common
+    repository: file://../../charts/common
   - name: http-workload
     version: 0.1.0
-    repository: file://../../library_charts/http-workload
+    repository: file://../../charts/http-workload
 ```
 
 Add an application template, for example `templates/http-workloads.yaml`:
@@ -41,8 +41,8 @@ httpWorkloads:
     annotations:
       secret.reloader.stakater.com/auto: "true"
     resources:
-      requests: {cpu: 200m, memory: 256Mi}
-      limits: {cpu: "1", memory: 512Mi}
+      requests: { cpu: 200m, memory: 256Mi }
+      limits: { cpu: "1", memory: 512Mi }
   worker:
     image:
       repository: example/api

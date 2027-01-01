@@ -12,7 +12,7 @@ This repository contains Helm charts for applications and cluster resources, Arg
 ### Helm
 
 - Helm charts package application workloads and shared cluster resources.
-- `library_charts/` contains reusable library charts.
+- `charts/` contains reusable library charts.
 
 ## Project and code guidelines
 
@@ -22,7 +22,7 @@ This repository contains Helm charts for applications and cluster resources, Arg
   you should advise the user of this, although it can be overridden.
 - Follow organisational standards. The repository's pre-commit hooks enforce these standards using Kyverno, including requirements such as specific annotations on Service resources.
 - Write Kyverno CEL expressions using optional field/map access (`.?field`, `[?key]`) with `.hasValue()` for presence checks and `.orValue(default)` for comparisons. For nested optional fields, chain selectors and apply `.orValue(default)` at the end (for example, `container.?lifecycle.?preStop.?sleep.?seconds.orValue(0)`) instead of adding fallback maps at each level. Prefer this over separate existence checks followed by lookups; choose defaults that make missing values fail required-value checks.
-- Before implementing chart functionality, read the contents of `library_charts/`. If a library chart may provide functionality that can be reused, ask the user before proceeding with a new implementation.
+- Before implementing chart functionality, read the contents of `charts/`. If a library chart may provide functionality that can be reused, ask the user before proceeding with a new implementation.
 - Library charts should default to empty collections in `values.yaml` rather than example application values, and define their values schema using `helm-schema` annotations. Put usage examples in the chart README.
 
 ## Project structure
@@ -30,7 +30,7 @@ This repository contains Helm charts for applications and cluster resources, Arg
 - `apps/` : Application Helm charts and environment-specific values.
 - `argocd/application_sets/` : Argo CD ApplicationSet definitions.
 - `cluster_bootstrap/` : Helmfile configuration and cluster bootstrap chart.
-- `library_charts/` : Reusable Helm library charts; see each chart's README for usage instructions.
+- `charts/` : Reusable Helm library charts; see each chart's README for usage instructions.
 - `scripts/` : Repository helper scripts.
 
 ### Testing
@@ -40,4 +40,4 @@ This repository contains Helm charts for applications and cluster resources, Arg
 
 ## Resources
 
-- `library_charts/` : Read each chart's README for usage instructions before considering or using its functionality.
+- `charts/` : Read each chart's README for usage instructions before considering or using its functionality.

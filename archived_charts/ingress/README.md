@@ -10,10 +10,10 @@ The Ingress uses the Helm fullname convention and common labels with component
 dependencies:
   - name: common
     version: 0.1.0
-    repository: file://../../library_charts/common
+    repository: file://../../charts/common
   - name: ingress
     version: 0.1.0
-    repository: file://../../library_charts/ingress
+    repository: file://../../charts/ingress
 ```
 
 ```gotemplate

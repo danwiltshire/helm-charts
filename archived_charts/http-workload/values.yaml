@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=values.schema.json
 # @schema
 # type: object
 # description: Named stateless HTTP workloads.
