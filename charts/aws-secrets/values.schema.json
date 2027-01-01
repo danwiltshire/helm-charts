@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "properties": {
     "awsSecrets": {
-      "description": "AWS Secrets Manager secrets to synchronize; labels are Kubernetes Secret names.",
+      "description": "Creates a SecretStore and ExternalSecret for each entry, synchronizing AWS Secrets Manager data into a Kubernetes Secret.",
       "items": {
         "allOf": [
           {
@@ -27,27 +27,33 @@
         ],
         "properties": {
           "envName": {
+            "description": "Key used in the generated Kubernetes Secret and as an environment variable name when json is false.",
             "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
             "type": "string"
           },
           "json": {
+            "description": "When true, each top-level key in the AWS JSON object becomes a key in the Kubernetes Secret; when false, the entire AWS value is stored under envName.",
             "type": "boolean"
           },
           "label": {
+            "description": "Shared name for the generated SecretStore, ExternalSecret, and Kubernetes Secret; must be unique within the release.",
             "maxLength": 253,
             "minLength": 1,
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
             "type": "string"
           },
           "region": {
+            "description": "AWS region from which the SecretStore reads this secret.",
             "minLength": 1,
             "type": "string"
           },
           "secretName": {
+            "description": "AWS secret name or ARN whose data becomes the source for the generated Kubernetes Secret.",
             "minLength": 1,
             "type": "string"
           },
           "serviceAccount": {
+            "description": "Same-namespace ServiceAccount whose projected JWT authenticates the SecretStore to AWS; omitting it leaves JWT authentication unconfigured.",
             "maxLength": 253,
             "minLength": 1,
             "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",

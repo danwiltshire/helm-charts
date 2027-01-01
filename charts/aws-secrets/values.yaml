@@ -1,31 +1,37 @@
 # yaml-language-server: $schema=values.schema.json
 # @schema
 # type: array
-# description: AWS Secrets Manager secrets to synchronize; labels are Kubernetes Secret names.
+# description: Creates a SecretStore and ExternalSecret for each entry, synchronizing AWS Secrets Manager data into a Kubernetes Secret.
 # items:
 #   type: object
 #   properties:
 #     secretName:
 #       type: string
 #       minLength: 1
+#       description: AWS secret name or ARN whose data becomes the source for the generated Kubernetes Secret.
 #     region:
 #       type: string
 #       minLength: 1
+#       description: AWS region from which the SecretStore reads this secret.
 #     label:
 #       type: string
 #       minLength: 1
 #       maxLength: 253
 #       pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$'
+#       description: Shared name for the generated SecretStore, ExternalSecret, and Kubernetes Secret; must be unique within the release.
 #     json:
 #       type: boolean
+#       description: When true, each top-level key in the AWS JSON object becomes a key in the Kubernetes Secret; when false, the entire AWS value is stored under envName.
 #     envName:
 #       type: string
 #       pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+#       description: Key used in the generated Kubernetes Secret and as an environment variable name when json is false.
 #     serviceAccount:
 #       type: string
 #       minLength: 1
 #       maxLength: 253
 #       pattern: '^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$'
+#       description: Same-namespace ServiceAccount whose projected JWT authenticates the SecretStore to AWS; omitting it leaves JWT authentication unconfigured.
 #   required: [secretName, region, label, json]
 #   allOf:
 #     - if:
