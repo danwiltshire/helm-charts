@@ -1,2 +1,6 @@
 image:
   tag: '{{ .head_sha | trunc 7 }}'
+
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::426576223955:role/irsa/region/eu-west-2/collector

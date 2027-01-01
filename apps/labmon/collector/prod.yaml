@@ -1,3 +1,7 @@
 image:
   repository: 426576223955.dkr.ecr.eu-west-2.amazonaws.com/labmon
   tag: "319e61a"
+
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::426576223955:role/irsa/region/eu-west-2/collector
