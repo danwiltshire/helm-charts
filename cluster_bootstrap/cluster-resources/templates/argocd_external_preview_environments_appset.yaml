@@ -1,0 +1,74 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: external-preview-environments
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - matrix:
+        generators:
+          - git:
+              repoURL: https://github.com/danwiltshire/helm-charts.git
+              revision: HEAD
+              files:
+                - path: apps/*/*/preview.yaml
+                - path: apps/*/*/preview.yml
+              values:
+                app: "{{ index .path.segments 1 }}"
+                component: "{{ index .path.segments 2 }}"
+                # Preserve the complete values file as YAML, excluding generator
+                # metadata, so tpl can render it after the PR generator is merged.
+                chartValues: '{{ omit . "path" | toYaml }}'
+          - pullRequest:
+              github:
+                owner: danwiltshire
+                repo: "{{ .values.app }}"
+                appSecretName: argocd-github-app
+                labels:
+                  - preview
+  template:
+    metadata:
+      name: "{{ .values.app }}-{{ .values.component }}-pr-{{ .number }}"
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+      annotations:
+        danforge.net/preview-repository: "https://github.com/danwiltshire/{{ .values.app }}"
+        danforge.net/preview-sha: "{{ .head_sha }}"
+        danforge.net/preview-url: "https://{{ .values.app }}-pr-{{ .number }}.preview.danforge.net"
+        notifications.argoproj.io/subscribe.preview-creating.github: ""
+        notifications.argoproj.io/subscribe.preview-ready.github: ""
+        notifications.argoproj.io/subscribe.preview-failed.github: ""
+        notifications.argoproj.io/subscribe.preview-deleting.github: ""
+    spec:
+      project: default
+      ignoreDifferences:
+        - group: apps
+          kind: Deployment
+          jsonPointers:
+            - /spec/template/metadata/annotations/reloader.stakater.com~1last-reloaded-from
+        - group: apps
+          kind: StatefulSet
+          jsonPointers:
+            - /spec/template/metadata/annotations/reloader.stakater.com~1last-reloaded-from
+        - group: apps
+          kind: DaemonSet
+          jsonPointers:
+            - /spec/template/metadata/annotations/reloader.stakater.com~1last-reloaded-from
+      source:
+        repoURL: "https://github.com/danwiltshire/{{ .values.app }}.git"
+        targetRevision: "{{ .head_sha }}"
+        path: "helm/{{ .values.component }}"
+        helm:
+          values: |-
+            {{- tpl .values.chartValues . | nindent 12 }}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .values.app }}-pr-{{ .number }}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
