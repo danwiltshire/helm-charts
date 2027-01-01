@@ -1,0 +1,2 @@
+image:
+  tag: '{{ .head_sha | trunc 7 }}'
