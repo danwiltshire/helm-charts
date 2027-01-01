@@ -18,6 +18,12 @@ spec:
     aws:
       service: SecretsManager
       region: {{ $region | quote }}
+{{- with $secret.serviceAccount }}
+      auth:
+        jwt:
+          serviceAccountRef:
+            name: {{ . | quote }}
+{{- end }}
 ---
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret

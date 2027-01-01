@@ -15,8 +15,8 @@ Add the library as a dependency in `Chart.yaml` (adjust the relative path for yo
 ```yaml
 dependencies:
   - name: aws-secrets
-    version: 0.1.0
-    repository: file://../../charts/aws-secrets
+    version: 0.1.3
+    repository: oci://ghcr.io/danwiltshire/charts
 ```
 
 Add a template such as `templates/external-secret.yaml`:
@@ -33,6 +33,7 @@ awsSecrets:
     region: eu-west-2
     label: books-auth
     json: true
+    serviceAccount: collector
   - secretName: /books/prod/api-token
     region: eu-west-2
     label: books-api
@@ -40,7 +41,7 @@ awsSecrets:
     envName: API_TOKEN
 ```
 
-`secretName` is the AWS secret name or ARN. `region` is required for each entry: the installed External Secrets Operator validates the SecretStore's region and does not infer it from the cluster or ARN. `label` is the name of the generated SecretStore, ExternalSecret, and Kubernetes Secret. It must be a valid Kubernetes Secret name and unique within the namespace, including across applications. Use a distinct label for each entry.
+`secretName` is the AWS secret name or ARN. `region` is required for each entry: the installed External Secrets Operator validates the SecretStore's region and does not infer it from the cluster or ARN. `label` is the name of the generated SecretStore, ExternalSecret, and Kubernetes Secret. It must be a valid Kubernetes Secret name and unique within the namespace, including across applications. Use a distinct label for each entry. The optional `serviceAccount` field renders JWT authentication on the SecretStore using that ServiceAccount; omit it to retain the provider's existing authentication behavior. The referenced ServiceAccount must exist in the same namespace and be configured for the intended AWS IAM role.
 
 For `json: true`, the AWS value must be a JSON object; its top-level keys become Kubernetes Secret keys. For `json: false`, the entire AWS value is stored under the required `envName`. Use keys valid as Kubernetes Secret keys and environment variables, with string values. Duplicate labels in one list cause Helm rendering to fail; AWS access or invalid JSON is reported by External Secrets Operator.
 
@@ -66,7 +67,7 @@ spec:
 
 Reloader watches all Secrets referenced by the workload, not just those in `awsSecrets`. If multiple `envFrom` entries contain the same key, the later entry wins. An empty `awsSecrets` list creates no resources; a referenced Secret must be provided separately if it is not configured in the list.
 
-Run `helm dependency build <application-chart-path>` before local `helm lint` or `helm template`. Argo CD normally builds missing dependencies when rendering; the file dependency must remain within the checked-out repository. Verify that the managed Argo CD capability can build it.
+Run `helm dependency build <application-chart-path>` before local `helm lint` or `helm template`. Argo CD normally builds missing dependencies when rendering; verify that the managed Argo CD capability can access GHCR and build the dependency.
 
 The library's values file includes `helm-schema` annotations for `awsSecrets`. Generate and maintain a `values.schema.json` in each consuming application chart to validate these values; the library templates only check for duplicate labels. Rebuild the dependency before regenerating the application's schema so the generator picks up changes to the annotations. Do not skip Helm schema validation.
 
