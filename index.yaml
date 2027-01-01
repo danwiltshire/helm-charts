@@ -2,6 +2,15 @@ apiVersion: v1
 entries:
   aws-secrets:
   - apiVersion: v2
+    created: "2027-01-01T14:44:23.811495726Z"
+    description: Shared External Secrets templates for AWS Secrets Manager
+    digest: 5eedc8adfdb8e2db81826da7ed3750f7a45139135354ffa045a1ec8444664a86
+    name: aws-secrets
+    type: library
+    urls:
+    - https://github.com/danwiltshire/helm-charts/releases/download/aws-secrets-0.1.4/aws-secrets-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
     created: "2027-01-01T14:27:49.150299404Z"
     description: Shared External Secrets templates for AWS Secrets Manager
     digest: 9d4cd251c641cf74b70100c2b118f081db1c3b69e8316d802496fc91720b2d1f
@@ -19,4 +28,4 @@ entries:
     urls:
     - https://github.com/danwiltshire/helm-charts/releases/download/aws-secrets-0.1.2/aws-secrets-0.1.2.tgz
     version: 0.1.2
-generated: "2027-01-01T14:27:49.150306194Z"
+generated: "2027-01-01T14:44:23.811517827Z"
