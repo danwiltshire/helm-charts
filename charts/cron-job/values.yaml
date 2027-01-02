@@ -13,7 +13,7 @@ name: my-cron-job
 # type: object
 # additionalProperties: false
 # description: Container image repository, tag, and pull policy.
-# required: [repository, tag, pullPolicy]
+# required: [pullPolicy]
 # properties:
 #   repository:
 #     type: string
@@ -29,8 +29,6 @@ name: my-cron-job
 #     description: Kubernetes image pull policy.
 # @schema
 image:
-  repository: busybox
-  tag: "1.28"
   pullPolicy: IfNotPresent
 
 # @schema
@@ -53,10 +51,7 @@ concurrencyPolicy: Forbid
 # items:
 #   type: string
 # @schema
-command:
-  - /bin/sh
-  - -c
-  - date; echo Hello from the Kubernetes cluster
+command: []
 
 # @schema
 # type: object

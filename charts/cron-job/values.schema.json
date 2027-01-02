@@ -88,8 +88,6 @@
         }
       },
       "required": [
-        "repository",
-        "tag",
         "pullPolicy"
       ],
       "title": "image",

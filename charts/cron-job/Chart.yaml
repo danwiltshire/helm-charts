@@ -2,7 +2,7 @@ apiVersion: v2
 name: cron-job
 description: Creates a CronJob with optional platform integrations
 type: application
-version: 0.1.1
+version: 0.1.2
 maintainers:
   - name: Daniel Wiltshire
     url: https://danielwiltshire.co.uk/

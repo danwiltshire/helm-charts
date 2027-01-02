@@ -9,9 +9,19 @@ Configure the image using the standard repository, tag, and pull policy fields:
 
 ```yaml
 image:
-  repository: busybox
-  tag: "1.28"
+  repository: registry.example.com/my-cron-job
+  tag: "1.0.0"
   pullPolicy: IfNotPresent
+```
+
+The repository and tag are required. The chart uses the image's entrypoint by
+default. To override it, provide a command:
+
+```yaml
+command:
+  - /bin/sh
+  - -c
+  - echo "Hello from the CronJob"
 ```
 
 ## AWS Secrets Manager
