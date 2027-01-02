@@ -64,11 +64,36 @@
       "type": "object"
     },
     "image": {
-      "default": "busybox:1.28",
-      "description": "Container image reference, including its tag or digest.",
-      "minLength": 1,
+      "additionalProperties": false,
+      "description": "Container image repository, tag, and pull policy.",
+      "properties": {
+        "pullPolicy": {
+          "description": "Kubernetes image pull policy.",
+          "enum": [
+            "Always",
+            "IfNotPresent",
+            "Never"
+          ],
+          "type": "string"
+        },
+        "repository": {
+          "description": "Container image repository.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "tag": {
+          "description": "Container image tag.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "repository",
+        "tag",
+        "pullPolicy"
+      ],
       "title": "image",
-      "type": "string"
+      "type": "object"
     },
     "name": {
       "default": "my-cron-job",

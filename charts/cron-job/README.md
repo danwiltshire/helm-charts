@@ -3,6 +3,17 @@
 This chart creates a CronJob and can populate its container environment from
 AWS Secrets Manager through the External Secrets Operator.
 
+## Container image
+
+Configure the image using the standard repository, tag, and pull policy fields:
+
+```yaml
+image:
+  repository: busybox
+  tag: "1.28"
+  pullPolicy: IfNotPresent
+```
+
 ## AWS Secrets Manager
 
 List the secrets to synchronize:

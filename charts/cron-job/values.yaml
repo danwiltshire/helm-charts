@@ -10,11 +10,28 @@
 name: my-cron-job
 
 # @schema
-# type: string
-# minLength: 1
-# description: Container image reference, including its tag or digest.
+# type: object
+# additionalProperties: false
+# description: Container image repository, tag, and pull policy.
+# required: [repository, tag, pullPolicy]
+# properties:
+#   repository:
+#     type: string
+#     minLength: 1
+#     description: Container image repository.
+#   tag:
+#     type: string
+#     minLength: 1
+#     description: Container image tag.
+#   pullPolicy:
+#     type: string
+#     enum: [Always, IfNotPresent, Never]
+#     description: Kubernetes image pull policy.
 # @schema
-image: "busybox:1.28"
+image:
+  repository: busybox
+  tag: "1.28"
+  pullPolicy: IfNotPresent
 
 # @schema
 # type: string
