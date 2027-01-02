@@ -28,4 +28,17 @@ entries:
     urls:
     - https://github.com/danwiltshire/helm-charts/releases/download/aws-secrets-0.1.2/aws-secrets-0.1.2.tgz
     version: 0.1.2
-generated: "2027-01-01T14:44:23.811517827Z"
+  cron-job:
+  - apiVersion: v2
+    created: "2027-01-02T10:09:32.629233024Z"
+    description: Creates a CronJob with optional platform integrations
+    digest: 5695aef5c8b0b9da8f2c9bb8737121ffa8a6655b0a9263e8ddd2fcd4bd6d4c05
+    maintainers:
+    - name: Daniel Wiltshire
+      url: https://danielwiltshire.co.uk/
+    name: cron-job
+    type: application
+    urls:
+    - https://github.com/danwiltshire/helm-charts/releases/download/cron-job-0.1.0/cron-job-0.1.0.tgz
+    version: 0.1.0
+generated: "2027-01-02T10:09:32.629245002Z"
