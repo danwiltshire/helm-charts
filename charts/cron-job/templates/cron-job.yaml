@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: {{ .Values.name | quote }}
+  labels:
+    app: {{ .Values.name | quote }}
+spec:
+  schedule: {{ .Values.schedule | quote }}
+  concurrencyPolicy: {{ .Values.concurrencyPolicy | quote }}
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: {{ .Values.name | quote }}
+        spec:
+          restartPolicy: Never
+          serviceAccountName: {{ .Values.name | quote }}
+          containers:
+            - name: {{ .Values.name | quote }}
+              image: {{ .Values.image | quote }}
+              {{- with .Values.command }}
+              command:
+                {{- toYaml . | nindent 14 }}
+              {{- end }}
+              {{- with .Values.awsSecretsManager }}
+              envFrom:
+                {{- range $secret := . }}
+                - secretRef:
+                    name: {{ $secret.name | quote }}
+                {{- end }}
+              {{- end }}
+              resources:
+                requests:
+                  memory: {{ .Values.resources.minMemory | quote }}
+                  cpu: {{ .Values.resources.minCPU | quote }}
+                {{- if or .Values.resources.maxMemory .Values.resources.maxCPU }}
+                limits:
+                  {{- with .Values.resources.maxMemory }}
+                  memory: {{ . | quote }}
+                  {{- end }}
+                  {{- with .Values.resources.maxCPU }}
+                  cpu: {{ . | quote }}
+                  {{- end }}
+                {{- end }}

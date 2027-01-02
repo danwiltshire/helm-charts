@@ -1,0 +1,141 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "properties": {
+    "awsSecretsManager": {
+      "description": "AWS Secrets Manager secrets to synchronize. Each distinct region creates one SecretStore.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "description": "Optional Secret key and environment variable name. When omitted, the remote value is extracted as JSON; when supplied, the complete remote value is stored under this key.",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]*$",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name used for the ExternalSecret, generated Kubernetes Secret, and envFrom secretRef.",
+            "maxLength": 253,
+            "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
+            "type": "string"
+          },
+          "region": {
+            "description": "AWS region containing the secret and used to identify its shared SecretStore.",
+            "pattern": "^[a-z]{2,4}(-[a-z0-9]+)+-[0-9]+$",
+            "type": "string"
+          },
+          "secretName": {
+            "description": "AWS Secrets Manager secret name or ARN containing the remote value.",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "region",
+          "secretName"
+        ],
+        "type": "object"
+      },
+      "title": "awsSecretsManager",
+      "type": "array"
+    },
+    "command": {
+      "description": "Optional executable and arguments used instead of the image entrypoint.",
+      "items": {
+        "type": "string"
+      },
+      "title": "command",
+      "type": "array"
+    },
+    "concurrencyPolicy": {
+      "default": "Forbid",
+      "description": "Policy controlling how the CronJob handles overlapping executions.",
+      "enum": [
+        "Allow",
+        "Forbid",
+        "Replace"
+      ],
+      "title": "concurrencyPolicy",
+      "type": "string"
+    },
+    "global": {
+      "description": "Global values are values that can be accessed from any chart or subchart by exactly the same name.",
+      "required": [],
+      "title": "global",
+      "type": "object"
+    },
+    "image": {
+      "default": "busybox:1.28",
+      "description": "Container image reference, including its tag or digest.",
+      "minLength": 1,
+      "title": "image",
+      "type": "string"
+    },
+    "name": {
+      "default": "my-cron-job",
+      "description": "Name used for the CronJob, container, labels, and ServiceAccount.",
+      "maxLength": 52,
+      "minLength": 1,
+      "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+      "title": "name",
+      "type": "string"
+    },
+    "resources": {
+      "additionalProperties": false,
+      "description": "Container CPU and memory requests and optional limits.",
+      "properties": {
+        "maxCPU": {
+          "description": "Optional maximum CPU limit; omit to leave CPU without a limit.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "maxMemory": {
+          "description": "Optional maximum memory limit; omit to leave memory without a limit.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "minCPU": {
+          "description": "Guaranteed CPU request expressed as a Kubernetes CPU quantity.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "minMemory": {
+          "description": "Guaranteed memory request expressed as a Kubernetes memory quantity.",
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "minCPU",
+        "minMemory"
+      ],
+      "title": "resources",
+      "type": "object"
+    },
+    "schedule": {
+      "default": "0 */1 * * *",
+      "description": "Cron schedule that controls when the CronJob runs.",
+      "minLength": 1,
+      "title": "schedule",
+      "type": "string"
+    },
+    "serviceAccount": {
+      "additionalProperties": false,
+      "description": "Configuration for the generated ServiceAccount.",
+      "properties": {
+        "annotations": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Annotations added to the ServiceAccount, such as an EKS IAM role ARN.",
+          "required": [],
+          "type": "object"
+        }
+      },
+      "required": [],
+      "title": "serviceAccount",
+      "type": "object"
+    }
+  },
+  "required": [],
+  "type": "object"
+}
