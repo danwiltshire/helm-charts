@@ -30,6 +30,18 @@ entries:
     version: 0.1.2
   cron-job:
   - apiVersion: v2
+    created: "2027-01-02T15:36:01.344016598Z"
+    description: Creates a CronJob with optional platform integrations
+    digest: 92e9f7631435b5a043c4b699e637e9f4a67c865dcb0e4fa4c5388b5c695bad48
+    maintainers:
+    - name: Daniel Wiltshire
+      url: https://danielwiltshire.co.uk/
+    name: cron-job
+    type: application
+    urls:
+    - https://github.com/danwiltshire/helm-charts/releases/download/cron-job-0.1.1/cron-job-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
     created: "2027-01-02T10:09:32.629233024Z"
     description: Creates a CronJob with optional platform integrations
     digest: 5695aef5c8b0b9da8f2c9bb8737121ffa8a6655b0a9263e8ddd2fcd4bd6d4c05
@@ -41,4 +53,4 @@ entries:
     urls:
     - https://github.com/danwiltshire/helm-charts/releases/download/cron-job-0.1.0/cron-job-0.1.0.tgz
     version: 0.1.0
-generated: "2027-01-02T10:09:32.629245002Z"
+generated: "2027-01-02T15:36:01.34403805Z"
